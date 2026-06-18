@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يومية التداول - Trading Journal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light: #f1f5f9;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .login-box {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .login-box .logo {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .login-box h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .login-box p {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-info { background: var(--info); color: white; }
+        .btn-sm { padding: 8px 16px; font-size: 0.9rem; }
+
+        .toggle-auth {
+            margin-top: 20px;
+            color: var(--gray);
+        }
+
+        .toggle-auth a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Main App */
+        .app-screen { display: none; }
+
+        .header {
+            background: var(--white);
+            padding: 20px 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--dark);
+        }
+
+        .header h2 i {
+            color: var(--primary);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info span {
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.blue { background: #dbeafe; color: var(--primary); }
+        .stat-icon.green { background: #d1fae5; color: var(--success); }
+        .stat-icon.red { background: #fee2e2; color: var(--danger); }
+        .stat-icon.orange { background: #fef3c7; color: var(--warning); }
+
+        .stat-content h3 {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+
+        .stat-content .value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        /* Action Bar */
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .action-bar h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--dark);
+        }
+
+        /* Table */
+        .table-container {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .table-container table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table-container th {
+            background: var(--light);
+            padding: 15px;
+            text-align: right;
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .table-container td {
+            padding: 15px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.95rem;
+        }
+
+        .table-container tr:hover {
+            background: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-win { background: #d1fae5; color: #065f46; }
+        .badge-loss { background: #fee2e2; color: #991b1b; }
+        .badge-open { background: #dbeafe; color: #1e40af; }
+        .badge-draw { background: #fef3c7; color: #92400e; }
+
+        .trade-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 700;
+        }
+
+        .trade-type.buy { color: var(--success); }
+        .trade-type.sell { color: var(--danger); }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: var(--white);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: var(--light);
+            color: var(--danger);
+        }
+
+        .modal-body {
+            padding: 25px 30px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        /* Reports Section */
+        .reports-section {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .reports-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .report-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .report-tab {
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 2px solid #e2e8f0;
+            background: none;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .report-tab.active, .report-tab:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .report-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .report-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .report-card h4 {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .report-card .value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .tips-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .tips-box h4 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .tips-box ul {
+            list-style: none;
+        }
+
+        .tips-box li {
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips-box li::before {
+            content: "💡";
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--dark);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.4s;
+            font-weight: 600;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success { background: var(--success); }
+        .toast.error { background: var(--danger); }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .header { flex-direction: column; gap: 15px; text-align: center; }
+            .action-bar { flex-direction: column; gap: 15px; }
+            .table-container { overflow-x: auto; }
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<!-- Login Screen -->
+<div class="login-screen" id="loginScreen">
+    <div class="login-box">
+        <div class="logo"><i class="fas fa-chart-line"></i></div>
+        <h1>يومية التداول</h1>
+        <p>سجل صفقاتك وتحليل أدائك</p>
+
+        <form id="authForm">
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                <input type="email" id="authEmail" required placeholder="example@email.com">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-lock"></i> كلمة المرور</label>
+                <input type="password" id="authPassword" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-primary" id="authBtn">
+                <i class="fas fa-sign-in-alt"></i> <span>تسجيل الدخول</span>
+            </button>
+        </form>
+
+        <div class="toggle-auth">
+            <span id="authToggleText">ليس لديك حساب؟</span>
+            <a id="authToggleLink">إنشاء حساب جديد</a>
+        </div>
+    </div>
+</div>
+
+<!-- Main App -->
+<div class="app-screen" id="appScreen">
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h2><i class="fas fa-chart-line"></i> يومية التداول</h2>
+            <div class="user-info">
+                <span id="userEmailDisplay"></span>
+                <button class="btn btn-sm btn-danger" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> خروج
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fas fa-wallet"></i></div>
+                <div class="stat-content">
+                    <h3>صافي الربح/الخسارة</h3>
+                    <div class="value" id="netProfit">$0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fas fa-percentage"></i></div>
+                <div class="stat-content">
+                    <h3>نسبة النجاح</h3>
+                    <div class="value" id="winRate">0%</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="fas fa-list-ol"></i></div>
+                <div class="stat-content">
+                    <h3>إجمالي الصفقات</h3>
+                    <div class="value" id="totalTrades">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon red"><i class="fas fa-balance-scale"></i></div>
+                <div class="stat-content">
+                    <h3>الرابحة vs الخاسرة</h3>
+                    <div class="value" id="winLoss">0 / 0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <h3><i class="fas fa-history"></i> سجل الصفقات</h3>
+            <button class="btn btn-primary" onclick="openModal()">
+                <i class="fas fa-plus"></i> إضافة صفقة جديدة
+            </button>
+        </div>
+
+        <!-- Trades Table -->
+        <div class="table-container">
+            <table id="tradesTable">
+                <thead>
+                    <tr>
+                        <th>الزوج</th>
+                        <th>النوع</th>
+                        <th>التاريخ</th>
+                        <th>سعر الدخول</th>
+                        <th>الستوب</th>
+                        <th>التيك</th>
+                        <th>الحجم</th>
+                        <th>الحالة</th>
+                        <th>الربح/الخسارة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="tradesBody">
+                </tbody>
+            </table>
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-clipboard-list"></i>
+                <h3>لا توجد صفقات بعد</h3>
+                <p>اضغط على "إضافة صفقة جديدة" لبدء التسجيل</p>
+            </div>
+        </div>
+
+        <!-- Reports -->
+        <div class="reports-section">
+            <h3><i class="fas fa-chart-pie"></i> التقارير والتحليلات</h3>
+            <div class="report-tabs">
+                <button class="report-tab active" onclick="setReportPeriod('all')">الكل</button>
+                <button class="report-tab" onclick="setReportPeriod('daily')">يومي</button>
+                <button class="report-tab" onclick="setReportPeriod('weekly')">أسبوعي</button>
+                <button class="report-tab" onclick="setReportPeriod('monthly')">شهري</button>
+            </div>
+            <div class="report-content" id="reportContent">
+                <div class="report-card">
+                    <h4>أفضل زوج أداءً</h4>
+                    <div class="value" id="bestPair">-</div>
+                </div>
+                <div class="report-card">
+                    <h4>أسوأ زوج أداءً</h4>
+                    <div class="value" id="worstPair">-</div>
+                </div>
+                <div class="report-card">
+                    <h4>متوسط الربح للصفقة</h4>
+                    <div class="value" id="avgProfit">$0</div>
+                </div>
+                <div class="report-card">
+                    <h4>أكبر صفقة رابحة</h4>
+                    <div class="value" id="biggestWin">$0</div>
+                </div>
+            </div>
+            <div class="tips-box" id="tipsBox">
+                <h4><i class="fas fa-lightbulb"></i> نصائح مخصصة</h4>
+                <ul id="tipsList">
+                    <li>ابدأ بتسجيل صفقاتك لتحليل أدائك</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Trade Modal -->
+<div class="modal-overlay" id="tradeModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3><i class="fas fa-plus-circle"></i> <span id="modalTitle">إضافة صفقة جديدة</span></h3>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <form id="tradeForm">
+            <div class="modal-body">
+                <input type="hidden" id="tradeId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الزوج / العملة</label>
+                        <input type="text" id="pair" required placeholder="مثال: EUR/USD">
+                    </div>
+                    <div class="form-group">
+                        <label>نوع الصفقة</label>
+                        <select id="tradeType" required>
+                            <option value="buy">شراء (Buy)</option>
+                            <option value="sell">بيع (Sell)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>التاريخ والوقت</label>
+                        <input type="datetime-local" id="tradeDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>حجم العقد (Lots)</label>
+                        <input type="number" id="lotSize" step="0.01" required placeholder="0.10">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>سعر الدخول</label>
+                        <input type="number" id="entryPrice" step="0.00001" required placeholder="1.08500">
+                    </div>
+                    <div class="form-group">
+                        <label>الستوب لوز</label>
+                        <input type="number" id="stopLoss" step="0.00001" placeholder="1.08000">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>التيك بروفيت</label>
+                        <input type="number" id="takeProfit" step="0.00001" placeholder="1.09000">
+                    </div>
+                    <div class="form-group">
+                        <label>حالة الصفقة</label>
+                        <select id="tradeStatus" required onchange="toggleResultFields()">
+                            <option value="open">مفتوحة</option>
+                            <option value="win">رابحة</option>
+                            <option value="loss">خاسرة</option>
+                            <option value="draw">تعادل</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row" id="resultRow">
+                    <div class="form-group">
+                        <label>سعر الخروج</label>
+                        <input type="number" id="exitPrice" step="0.00001" placeholder="1.08800">
+                    </div>
+                    <div class="form-group">
+                        <label>الربح/الخسارة ($)</label>
+                        <input type="number" id="profitLoss" step="0.01" placeholder="50.00">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>سبب الدخول</label>
+                    <textarea id="entryReason" rows="2" placeholder="مثال: اختراق مستوى مقاومة، نمط شموع صاعد..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات بعد الإغلاق</label>
+                    <textarea id="notes" rows="2" placeholder="ما تعلمته من هذه الصفقة..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" style="background:#e2e8f0;color:var(--dark)" onclick="closeModal()">إلغاء</button>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> حفظ الصفقة</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Trade Details Modal -->
+<div class="modal-overlay" id="detailsModal">
+    <div class="modal" style="max-width:500px">
+        <div class="modal-header">
+            <h3><i class="fas fa-info-circle"></i> تفاصيل الصفقة</h3>
+            <button class="modal-close" onclick="closeDetailsModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="detailsContent">
+        </div>
+        <div class="modal-footer">
+            <button class="btn" style="background:#e2e8f0;color:var(--dark)" onclick="closeDetailsModal()">إغلاق</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== DATA MANAGEMENT ====================
+let currentUser = null;
+let trades = [];
+let reportPeriod = 'all';
+let isRegistering = false;
+
+// Initialize
+function init() {
+    const savedUser = localStorage.getItem('tj_currentUser');
+    if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        showApp();
+    }
+}
+
+function getUsers() {
+    return JSON.parse(localStorage.getItem('tj_users') || '[]');
+}
+
+function saveUsers(users) {
+    localStorage.setItem('tj_users', JSON.stringify(users));
+}
+
+function getTrades() {
+    if (!currentUser) return [];
+    const allTrades = JSON.parse(localStorage.getItem('tj_trades') || '[]');
+    return allTrades.filter(t => t.userId === currentUser.email);
+}
+
+function saveTrades(trades) {
+    const allTrades = JSON.parse(localStorage.getItem('tj_trades') || '[]');
+    const otherTrades = allTrades.filter(t => t.userId !== currentUser.email);
+    localStorage.setItem('tj_trades', JSON.stringify([...otherTrades, ...trades]));
+}
+
+// ==================== AUTH ====================
+const authForm = document.getElementById('authForm');
+const authBtn = document.getElementById('authBtn');
+const authToggleLink = document.getElementById('authToggleLink');
+const authToggleText = document.getElementById('authToggleText');
+
+authToggleLink.addEventListener('click', () => {
+    isRegistering = !isRegistering;
+    if (isRegistering) {
+        authBtn.innerHTML = '<i class="fas fa-user-plus"></i> <span>إنشاء حساب</span>';
+        authToggleText.textContent = 'لديك حساب بالفعل؟';
+        authToggleLink.textContent = 'تسجيل الدخول';
+    } else {
+        authBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> <span>تسجيل الدخول</span>';
+        authToggleText.textContent = 'ليس لديك حساب؟';
+        authToggleLink.textContent = 'إنشاء حساب جديد';
+    }
+});
+
+authForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('authEmail').value.trim();
+    const password = document.getElementById('authPassword').value;
+
+    let users = getUsers();
+
+    if (isRegistering) {
+        if (users.find(u => u.email === email)) {
+            showToast('هذا البريد مستخدم بالفعل!', 'error');
+            return;
+        }
+        users.push({ email, password });
+        saveUsers(users);
+        showToast('تم إنشاء الحساب بنجاح!', 'success');
+        isRegistering = false;
+        authBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> <span>تسجيل الدخول</span>';
+        authToggleText.textContent = 'ليس لديك حساب؟';
+        authToggleLink.textContent = 'إنشاء حساب جديد';
+        return;
+    }
+
+    const user = users.find(u => u.email === email && u.password === password);
+    if (!user) {
+        showToast('البريد أو كلمة المرور غير صحيحة!', 'error');
+        return;
+    }
+
+    currentUser = user;
+    localStorage.setItem('tj_currentUser', JSON.stringify(user));
+    showApp();
+    showToast('تم تسجيل الدخول بنجاح!', 'success');
+});
+
+function logout() {
+    currentUser = null;
+    localStorage.removeItem('tj_currentUser');
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('appScreen').style.display = 'none';
+    showToast('تم تسجيل الخروج', 'success');
+}
+
+function showApp() {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('appScreen').style.display = 'block';
+    document.getElementById('userEmailDisplay').textContent = currentUser.email;
+    trades = getTrades();
+    renderTrades();
+    updateStats();
+    updateReports();
+}
+
+// ==================== TRADES CRUD ====================
+function renderTrades() {
+    const tbody = document.getElementById('tradesBody');
+    const emptyState = document.getElementById('emptyState');
+
+    if (trades.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+    }
+
+    emptyState.style.display = 'none';
+
+    const sortedTrades = [...trades].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    tbody.innerHTML = sortedTrades.map(trade => {
+        const statusClass = {
+            'win': 'badge-win',
+            'loss': 'badge-loss',
+            'open': 'badge-open',
+            'draw': 'badge-draw'
+        }[trade.status];
+
+        const statusText = {
+            'win': 'رابحة',
+            'loss': 'خاسرة',
+            'open': 'مفتوحة',
+            'draw': 'تعادل'
+        }[trade.status];
+
+        const typeIcon = trade.type === 'buy' ? '<i class="fas fa-arrow-up"></i>' : '<i class="fas fa-arrow-down"></i>';
+        const typeClass = trade.type === 'buy' ? 'buy' : 'sell';
+        const typeText = trade.type === 'buy' ? 'شراء' : 'بيع';
+
+        const pl = trade.profitLoss ? parseFloat(trade.profitLoss) : 0;
+        const plColor = pl > 0 ? 'var(--success)' : pl < 0 ? 'var(--danger)' : 'var(--gray)';
+        const plText = trade.status === 'open' ? '-' : (pl > 0 ? '+' : '') + '$' + pl.toFixed(2);
+
+        const dateStr = new Date(trade.date).toLocaleString('ar-SA', {
+            year: 'numeric', month: 'short', day: 'numeric',
+            hour: '2-digit', minute: '2-digit'
+        });
+
+        return `
+            <tr>
+                <td><strong>${trade.pair}</strong></td>
+                <td><span class="trade-type ${typeClass}">${typeIcon} ${typeText}</span></td>
+                <td>${dateStr}</td>
+                <td>${trade.entryPrice}</td>
+                <td>${trade.stopLoss || '-'}</td>
+                <td>${trade.takeProfit || '-'}</td>
+                <td>${trade.lotSize}</td>
+                <td><span class="badge ${statusClass}">${statusText}</span></td>
+                <td style="color:${plColor};font-weight:700">${plText}</td>
+                <td>
+                    <button class="btn btn-sm btn-info" onclick="showDetails('${trade.id}')" title="التفاصيل">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn btn-sm btn-warning" onclick="editTrade('${trade.id}')" title="تعديل">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteTrade('${trade.id}')" title="حذف">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function openModal() {
+    document.getElementById('tradeForm').reset();
+    document.getElementById('tradeId').value = '';
+    document.getElementById('modalTitle').textContent = 'إضافة صفقة جديدة';
+    document.getElementById('tradeDate').value = new Date().toISOString().slice(0, 16);
+    document.getElementById('resultRow').style.display = 'none';
+    document.getElementById('tradeModal').classList.add('active');
+}
+
+function closeModal() {
+    document.getElementById('tradeModal').classList.remove('active');
+}
+
+function toggleResultFields() {
+    const status = document.getElementById('tradeStatus').value;
+    document.getElementById('resultRow').style.display = status === 'open' ? 'none' : 'flex';
+}
+
+document.getElementById('tradeForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const id = document.getElementById('tradeId').value;
+    const trade = {
+        id: id || Date.now().toString(),
+        userId: currentUser.email,
+        pair: document.getElementById('pair').value.toUpperCase(),
+        type: document.getElementById('tradeType').value,
+        date: document.getElementById('tradeDate').value,
+        entryPrice: parseFloat(document.getElementById('entryPrice').value),
+        stopLoss: parseFloat(document.getElementById('stopLoss').value) || null,
+        takeProfit: parseFloat(document.getElementById('takeProfit').value) || null,
+        lotSize: parseFloat(document.getElementById('lotSize').value),
+        status: document.getElementById('tradeStatus').value,
+        exitPrice: parseFloat(document.getElementById('exitPrice').value) || null,
+        profitLoss: parseFloat(document.getElementById('profitLoss').value) || null,
+        entryReason: document.getElementById('entryReason').value,
+        notes: document.getElementById('notes').value
+    };
+
+    if (id) {
+        const idx = trades.findIndex(t => t.id === id);
+        if (idx !== -1) trades[idx] = trade;
+    } else {
+        trades.push(trade);
+    }
+
+    saveTrades(trades);
+    renderTrades();
+    updateStats();
+    updateReports();
+    closeModal();
+    showToast(id ? 'تم تحديث الصفقة!' : 'تم إضافة الصفقة!', 'success');
+});
+
+function editTrade(id) {
+    const trade = trades.find(t => t.id === id);
+    if (!trade) return;
+
+    document.getElementById('tradeId').value = trade.id;
+    document.getElementById('pair').value = trade.pair;
+    document.getElementById('tradeType').value = trade.type;
+    document.getElementById('tradeDate').value = trade.date;
+    document.getElementById('entryPrice').value = trade.entryPrice;
+    document.getElementById('stopLoss').value = trade.stopLoss || '';
+    document.getElementById('takeProfit').value = trade.takeProfit || '';
+    document.getElementById('lotSize').value = trade.lotSize;
+    document.getElementById('tradeStatus').value = trade.status;
+    document.getElementById('exitPrice').value = trade.exitPrice || '';
+    document.getElementById('profitLoss').value = trade.profitLoss || '';
+    document.getElementById('entryReason').value = trade.entryReason || '';
+    document.getElementById('notes').value = trade.notes || '';
+
+    document.getElementById('modalTitle').textContent = 'تعديل الصفقة';
+    toggleResultFields();
+    document.getElementById('tradeModal').classList.add('active');
+}
+
+function deleteTrade(id) {
+    if (!confirm('هل أنت متأكد من حذف هذه الصفقة؟')) return;
+    trades = trades.filter(t => t.id !== id);
+    saveTrades(trades);
+    renderTrades();
+    updateStats();
+    updateReports();
+    showToast('تم حذف الصفقة!', 'success');
+}
+
+function showDetails(id) {
+    const trade = trades.find(t => t.id === id);
+    if (!trade) return;
+
+    const statusText = { 'win': 'رابحة', 'loss': 'خاسرة', 'open': 'مفتوحة', 'draw': 'تعادل' }[trade.status];
+    const typeText = trade.type === 'buy' ? 'شراء' : 'بيع';
+    const dateStr = new Date(trade.date).toLocaleString('ar-SA');
+
+    document.getElementById('detailsContent').innerHTML = `
+        <div style="display:grid;gap:15px">
+            <div class="form-row">
+                <div style="background:var(--light);padding:15px;border-radius:10px">
+                    <small style="color:var(--gray)">الزوج</small>
+                    <div style="font-size:1.2rem;font-weight:700">${trade.pair}</div>
+                </div>
+                <div style="background:var(--light);padding:15px;border-radius:10px">
+                    <small style="color:var(--gray)">النوع</small>
+                    <div style="font-size:1.2rem;font-weight:700;color:${trade.type==='buy'?'var(--success)':'var(--danger)'}">${typeText}</div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div style="background:var(--light);padding:15px;border-radius:10px">
+                    <small style="color:var(--gray)">التاريخ</small>
+                    <div style="font-weight:600">${dateStr}</div>
+                </div>
+                <div style="background:var(--light);padding:15px;border-radius:10px">
+                    <small style="color:var(--gray)">الحالة</small>
+                    <div style="font-weight:700">${statusText}</div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div style="background:var(--light);padding:15px;border-radius:10px">
+                    <small style="color:var(--gray)">سعر الدخول</small>
+                    <div style="font-weight:600">${trade.entryPrice}</div>
+                </div>
+                <div style="background:var(--light);padding:15px;border-radius:10px">
+                    <small style="color:var(--gray)">حجم العقد</small>
+                    <div style="font-weight:600">${trade.lotSize} Lots</div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div style="background:var(--light);padding:15px;border-radius:10px">
+                    <small style="color:var(--gray)">الستوب لوز</small>
+                    <div style="font-weight:600">${trade.stopLoss || '-'}</div>
+                </div>
+                <div style="background:var(--light);padding:15px;border-radius:10px">
+                    <small style="color:var(--gray)">التيك بروفيت</small>
+                    <div style="font-weight:600">${trade.takeProfit || '-'}</div>
+                </div>
+            </div>
+            ${trade.status !== 'open' ? `
+            <div class="form-row">
+                <div style="background:var(--light);padding:15px;border-radius:10px">
+                    <small style="color:var(--gray)">سعر الخروج</small>
+                    <div style="font-weight:600">${trade.exitPrice || '-'}</div>
+                </div>
+                <div style="background:${trade.profitLoss > 0 ? '#d1fae5' : trade.profitLoss < 0 ? '#fee2e2' : 'var(--light)'};padding:15px;border-radius:10px">
+                    <small style="color:var(--gray)">الربح/الخسارة</small>
+                    <div style="font-weight:700;font-size:1.2rem;color:${trade.profitLoss > 0 ? 'var(--success)' : trade.profitLoss < 0 ? 'var(--danger)' : 'var(--dark)'}">
+                        ${trade.profitLoss > 0 ? '+' : ''}${trade.profitLoss !== null ? '$' + trade.profitLoss.toFixed(2) : '-'}
+                    </div>
+                </div>
+            </div>
+            ` : ''}
+            <div style="background:var(--light);padding:15px;border-radius:10px">
+                <small style="color:var(--gray)">سبب الدخول</small>
+                <div style="font-weight:600;margin-top:5px">${trade.entryReason || 'لا يوجد'}</div>
+            </div>
+            <div style="background:var(--light);padding:15px;border-radius:10px">
+                <small style="color:var(--gray)">ملاحظات</small>
+                <div style="font-weight:600;margin-top:5px">${trade.notes || 'لا يوجد'}</div>
+            </div>
+        </div>
+    `;
+
+    document.getElementById('detailsModal').classList.add('active');
+}
+
+function closeDetailsModal() {
+    document.getElementById('detailsModal').classList.remove('active');
+}
+
+// ==================== STATS & REPORTS ====================
+function updateStats() {
+    const closedTrades = trades.filter(t => t.status !== 'open');
+    const wins = closedTrades.filter(t => t.status === 'win');
+    const losses = closedTrades.filter(t => t.status === 'loss');
+    const draws = closedTrades.filter(t => t.status === 'draw');
+
+    const netProfit = closedTrades.reduce((sum, t) => sum + (parseFloat(t.profitLoss) || 0), 0);
+    const winRate = closedTrades.length > 0 ? Math.round((wins.length / closedTrades.length) * 100) : 0;
+
+    document.getElementById('netProfit').textContent = (netProfit >= 0 ? '+' : '') + '$' + netProfit.toFixed(2);
+    document.getElementById('netProfit').style.color = netProfit >= 0 ? 'var(--success)' : 'var(--danger)';
+    document.getElementById('winRate').textContent = winRate + '%';
+    document.getElementById('totalTrades').textContent = trades.length;
+    document.getElementById('winLoss').textContent = wins.length + ' / ' + losses.length;
+}
+
+function setReportPeriod(period) {
+    reportPeriod = period;
+    document.querySelectorAll('.report-tab').forEach(tab => tab.classList.remove('active'));
+    event.target.classList.add('active');
+    updateReports();
+}
+
+function updateReports() {
+    let filtered = [...trades];
+    const now = new Date();
+
+    if (reportPeriod === 'daily') {
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        filtered = filtered.filter(t => new Date(t.date) >= today);
+    } else if (reportPeriod === 'weekly') {
+        const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+        filtered = filtered.filter(t => new Date(t.date) >= weekAgo);
+    } else if (reportPeriod === 'monthly') {
+        const monthAgo = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
+        filtered = filtered.filter(t => new Date(t.date) >= monthAgo);
+    }
+
+    const closed = filtered.filter(t => t.status !== 'open');
+
+    // Best Pair
+    const pairStats = {};
+    closed.forEach(t => {
+        if (!pairStats[t.pair]) pairStats[t.pair] = { profit: 0, count: 0, wins: 0 };
+        const pl = parseFloat(t.profitLoss) || 0;
+        pairStats[t.pair].profit += pl;
+        pairStats[t.pair].count++;
+        if (t.status === 'win') pairStats[t.pair].wins++;
+    });
+
+    let bestPair = '-', worstPair = '-';
+    let bestProfit = -Infinity, worstProfit = Infinity;
+
+    Object.entries(pairStats).forEach(([pair, stats]) => {
+        if (stats.profit > bestProfit) { bestProfit = stats.profit; bestPair = pair; }
+        if (stats.profit < worstProfit) { worstProfit = stats.profit; worstPair = pair; }
+    });
+
+    document.getElementById('bestPair').textContent = bestPair !== '-' ? `${bestPair} (+$${bestProfit.toFixed(0)})` : '-';
+    document.getElementById('worstPair').textContent = worstPair !== '-' ? `${worstPair} ($${worstProfit.toFixed(0)})` : '-';
+
+    // Avg Profit
+    const avgProfit = closed.length > 0 ? closed.reduce((s, t) => s + (parseFloat(t.profitLoss) || 0), 0) / closed.length : 0;
+    document.getElementById('avgProfit').textContent = (avgProfit >= 0 ? '+' : '') + '$' + avgProfit.toFixed(2);
+    document.getElementById('avgProfit').style.color = avgProfit >= 0 ? 'var(--success)' : 'var(--danger)';
+
+    // Biggest Win
+    const wins = closed.filter(t => (parseFloat(t.profitLoss) || 0) > 0);
+    const biggestWin = wins.length > 0 ? Math.max(...wins.map(t => parseFloat(t.profitLoss))) : 0;
+    document.getElementById('biggestWin').textContent = biggestWin > 0 ? '+$' + biggestWin.toFixed(2) : '$0';
+
+    // Tips
+    generateTips(filtered, pairStats);
+}
+
+function generateTips(trades, pairStats) {
+    const tips = [];
+    const closed = trades.filter(t => t.status !== 'open');
+
+    if (closed.length === 0) {
+        tips.push('ابدأ بتسجيل صفقاتك لتحليل أدائك');
+    } else {
+        const wins = closed.filter(t => t.status === 'win').length;
+        const losses = closed.filter(t => t.status === 'loss').length;
+        const winRate = closed.length > 0 ? wins / closed.length : 0;
+
+        if (winRate < 0.4) {
+            tips.push('نسبة نجاحك منخفضة - راجع استراتيجية الدخول ومعاييرك');
+        }
+        if (winRate > 0.6) {
+            tips.push('أداء ممتاز! حافظ على استراتيجيتك الحالية');
+        }
+
+        // Check SL usage
+        const noSL = closed.filter(t => !t.stopLoss).length;
+        if (noSL > 2) {
+            tips.push('تداول بدون Stop Loss خطير - حدد مستويات الخسارة القصوى دائماً');
+        }
+
+        // Check TP usage
+        const noTP = closed.filter(t => !t.takeProfit).length;
+        if (noTP > 2) {
+            tips.push('حدد Take Profit واضح قبل الدخول في الصفقة');
+        }
+
+        // Best pair suggestion
+        const bestPair = Object.entries(pairStats).sort((a, b) => b[1].profit - a[1].profit)[0];
+        if (bestPair && bestPair[1].profit > 0) {
+            tips.push(`زوج ${bestPair[0]} يعطي أفضل أداء - ركز عليه`);
+        }
+
+        // Risk management
+        const avgLoss = closed.filter(t => t.status === 'loss').reduce((s, t) => s + Math.abs(parseFloat(t.profitLoss) || 0), 0) / Math.max(losses, 1);
+        const avgWin = closed.filter(t => t.status === 'win').reduce((s, t) => s + (parseFloat(t.profitLoss) || 0), 0) / Math.max(wins, 1);
+        if (avgLoss > avgWin * 1.5) {
+            tips.push('خسائرك أكبر من أرباحك - حدد نسبة Risk/Reward 1:2 على الأقل');
+        }
+
+        // Overtrading
+        if (reportPeriod === 'daily' && trades.length > 5) {
+            tips.push('تداول كثير اليوم - خذ استراحة وتجنب الإفراط');
+        }
+    }
+
+    document.getElementById('tipsList').innerHTML = tips.map(t => `<li>${t}</li>`).join('');
+}
+
+// ==================== UTILS ====================
+function showToast(message, type = 'success') {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.className = `toast ${type} show`;
+    setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// Close modals on overlay click
+document.getElementById('tradeModal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeModal();
+});
+document.getElementById('detailsModal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeDetailsModal();
+});
+
+// Initialize
+init();
+</script>
+</body>
+</html>
